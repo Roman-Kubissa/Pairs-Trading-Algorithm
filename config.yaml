@@ -1,0 +1,28 @@
+start: "2005-01-01"
+end: "2023-12-31"
+formation_months: 12
+trading_months: 6
+step_months: 1
+results_dir: results
+data:
+  source: yahoo
+  csv_path: null
+  dir: data
+costs:
+  per_trade_bps: 5
+  borrow_annual: 0.005
+cointegration:
+  adf_lags: 1
+  fdr_q: 0.05
+  min_half_life: 1
+  max_half_life: 63
+  max_pairs: 20
+  entry_z: 2.0
+  exit_z: 0.0
+  holding_multiple: 2.0
+  kalman_delta: 0.0001
+  execution_lag: 1
+distance:
+  pairs: 20
+  entry_sd: 2.0
+  execution_lags: [0, 1]

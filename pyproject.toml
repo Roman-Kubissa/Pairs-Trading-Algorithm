@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pairs-trading"
+version = "0.1.0"
+description = "S&P 500 pairs-trading research pipeline: point-in-time index membership from Wikipedia history, FDR-controlled cointegration, OU half-lives, Kalman hedge ratios and a Gatev-Goetzmann-Rouwenhorst replication."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.2",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "yfinance>=0.2.40",
+    "requests>=2.28",
+    "pyarrow>=12",
+    "pyyaml>=6",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pairs-trading = "pairs_trading.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
